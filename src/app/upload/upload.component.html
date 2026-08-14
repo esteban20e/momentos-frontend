@@ -1,0 +1,31 @@
+<div class="upload-container">
+  <h1>✨ Felices 15 Zoe✨</h1>
+  <p class="subtitulo">📸 Compartí tus mejores momentos</p>
+
+  <div class="upload-box">
+    <input
+      type="file"
+      accept="image/*"
+      (change)="onFileSelected($event)"
+      id="fotoInput"
+      hidden
+    />
+    <label for="fotoInput" class="btn-elegir">
+      {{ fotoSeleccionada ? 'Cambiar foto' : 'Elegir foto' }}
+    </label>
+
+    <img *ngIf="previewUrl" [src]="previewUrl" class="preview" />
+
+    <button
+      class="btn-subir"
+      (click)="subirFoto()"
+      [disabled]="!fotoSeleccionada || cargando"
+    >
+      {{ cargando ? 'Subiendo...' : 'Subir foto' }}
+    </button>
+
+    <p *ngIf="mensaje" class="mensaje">{{ mensaje }}</p>
+  </div>
+
+  <p class="footer">❤️ Gracias por ser parte de este día</p>
+</div>

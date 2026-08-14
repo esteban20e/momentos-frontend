@@ -1,0 +1,112 @@
+.upload-container {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  color: white;
+  font-family: 'Segoe UI', sans-serif;
+
+  background-image: 
+    linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+    url('/assets/fondo.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+h1 {
+  font-size: 2.2rem;
+  margin-bottom: 4px;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+}
+
+.subtitulo {
+  opacity: 0.95;
+  margin-bottom: 32px;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.6);
+}
+
+.upload-box {
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 16px;
+  padding: 24px;
+  width: 100%;
+  max-width: 340px;
+  backdrop-filter: blur(8px);
+}
+
+.footer {
+  margin-top: 32px;
+  opacity: 0.9;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.6);
+  font-size: 0.9rem;
+}
+
+.btn-subir {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #ffd700, #ffa500);
+  color: #2b1055;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(255, 165, 0, 0.35);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-subir:hover {
+  box-shadow: 0 6px 18px rgba(255, 165, 0, 0.5);
+}
+
+.btn-subir:active {
+  transform: scale(0.95);
+  box-shadow: 0 2px 8px rgba(255, 165, 0, 0.3);
+}
+
+.btn-subir:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Efecto de "onda" (ripple) al tocar */
+.btn-subir::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.4s ease, height 0.4s ease;
+}
+
+.btn-subir:active::after {
+  width: 300px;
+  height: 300px;
+  transition: width 0s, height 0s;
+}
+
+.btn-elegir {
+  display: inline-block;
+  background: #ffffff;
+  color: #2b1055;
+  padding: 12px 20px;
+  border-radius: 30px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 4px;
+  margin-bottom: 28px; /* antes tenía 16px, lo subimos para separar más de "Subir foto" */
+}

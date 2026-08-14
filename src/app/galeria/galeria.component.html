@@ -1,0 +1,27 @@
+<div class="galeria-container">
+  <h2>📸 Galería en vivo</h2>
+
+  <p *ngIf="cargando">Cargando fotos...</p>
+  <p *ngIf="!cargando && fotos.length === 0">Todavía no hay fotos. ¡Subí la primera!</p>
+
+  <div class="grid">
+    <div class="foto-wrapper" *ngFor="let foto of fotos">
+      <img [src]="foto.url" class="foto-item" />
+      <button class="btn-borrar" (click)="pedirConfirmacion(foto)" aria-label="Eliminar foto">
+        🗑️
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal de confirmación -->
+<div class="modal-overlay" *ngIf="fotoAEliminar">
+  <div class="modal-box">
+    <p class="modal-texto">¿Querés eliminar esta foto de la galería?</p>
+    <img [src]="fotoAEliminar.url" class="modal-preview" />
+    <div class="modal-botones">
+      <button class="btn-cancelar" (click)="cancelarEliminacion()">Cancelar</button>
+      <button class="btn-confirmar" (click)="confirmarEliminacion()">Eliminar</button>
+    </div>
+  </div>
+</div>

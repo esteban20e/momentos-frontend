@@ -1,10 +1,12 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { UploadComponent } from './upload/upload.component';
+import { GaleriaComponent } from './galeria/galeria.component';
+
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet],
+  imports: [UploadComponent, GaleriaComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })

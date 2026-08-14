@@ -4,6 +4,7 @@ import { CommonModule } from '@angular/common';
 
 interface Foto {
   url: string;
+  thumbUrl: string;
   publicId: string;
 }
 
@@ -17,7 +18,8 @@ interface Foto {
 export class GaleriaComponent implements OnInit {
   fotos: Foto[] = [];
   cargando = true;
-  fotoAEliminar: Foto | null = null; // la que está pendiente de confirmar
+  fotoAEliminar: Foto | null = null;
+  fotoAmpliada: Foto | null = null;
 
   constructor(private http: HttpClient) {}
 
@@ -39,7 +41,16 @@ export class GaleriaComponent implements OnInit {
     });
   }
 
-  pedirConfirmacion(foto: Foto) {
+  ampliarFoto(foto: Foto) {
+    this.fotoAmpliada = foto;
+  }
+
+  cerrarAmpliada() {
+    this.fotoAmpliada = null;
+  }
+
+  pedirConfirmacion(foto: Foto, event: Event) {
+    event.stopPropagation(); // para que no dispare también ampliarFoto
     this.fotoAEliminar = foto;
   }
 
@@ -49,7 +60,6 @@ export class GaleriaComponent implements OnInit {
 
   confirmarEliminacion() {
     if (!this.fotoAEliminar) return;
-
     const publicId = this.fotoAEliminar.publicId;
 
     this.http.delete('https://momentos-backend-x579.onrender.com/fotos', { body: { publicId } }).subscribe({

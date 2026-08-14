@@ -38,6 +38,7 @@ h1 {
   width: 100%;
   max-width: 340px;
   backdrop-filter: blur(8px);
+  overflow: hidden; /* nuevo */
 }
 
 .footer {
@@ -109,4 +110,16 @@ h1 {
   cursor: pointer;
   margin-top: 4px;
   margin-bottom: 28px; /* antes tenía 16px, lo subimos para separar más de "Subir foto" */
+}
+
+.preview {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: 200px;
+  border-radius: 12px;
+  margin: 0 auto 16px;
+  object-fit: contain;
+  background: rgba(0,0,0,0.2);
 }

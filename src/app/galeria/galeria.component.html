@@ -5,20 +5,25 @@
   <p *ngIf="!cargando && fotos.length === 0">Todavía no hay fotos. ¡Subí la primera!</p>
 
   <div class="grid">
-    <div class="foto-wrapper" *ngFor="let foto of fotos">
-      <img [src]="foto.url" class="foto-item" />
-      <button class="btn-borrar" (click)="pedirConfirmacion(foto)" aria-label="Eliminar foto">
+    <div class="foto-wrapper" *ngFor="let foto of fotos" (click)="ampliarFoto(foto)">
+      <img [src]="foto.thumbUrl" class="foto-item" />
+      <button class="btn-borrar" (click)="pedirConfirmacion(foto, $event)" aria-label="Eliminar foto">
         🗑️
       </button>
     </div>
   </div>
 </div>
 
-<!-- Modal de confirmación -->
-<div class="modal-overlay" *ngIf="fotoAEliminar">
-  <div class="modal-box">
+<!-- Visor ampliado -->
+<div class="lightbox-overlay" *ngIf="fotoAmpliada" (click)="cerrarAmpliada()">
+  <img [src]="fotoAmpliada.url" class="lightbox-img" (click)="$event.stopPropagation()" />
+</div>
+
+<!-- Modal de confirmación de borrado -->
+<div class="modal-overlay" *ngIf="fotoAEliminar" (click)="cancelarEliminacion()">
+  <div class="modal-box" (click)="$event.stopPropagation()">
     <p class="modal-texto">¿Querés eliminar esta foto de la galería?</p>
-    <img [src]="fotoAEliminar.url" class="modal-preview" />
+    <img [src]="fotoAEliminar.thumbUrl" class="modal-preview" />
     <div class="modal-botones">
       <button class="btn-cancelar" (click)="cancelarEliminacion()">Cancelar</button>
       <button class="btn-confirmar" (click)="confirmarEliminacion()">Eliminar</button>
